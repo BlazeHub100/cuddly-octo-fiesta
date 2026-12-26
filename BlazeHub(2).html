@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlazeHub AI</title>
+<style>
+:root{--bg:#080b12;--panel:#101622;--panel2:#151e2d;--line:#263246;--text:#edf3ff;--muted:#91a0b7;--blue:#5aa7ff;--cyan:#65e0dc;--red:#ff687d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3150 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#182335;border-radius:12px;padding:10px 13px;transition:.18s}button:hover{border-color:#5aa7ff;background:#20334d;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.app{max-width:1120px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px 22px}.top{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:#0e1521eF;padding:13px 16px;border-radius:18px;box-shadow:0 12px 40px #0005;position:sticky;top:10px;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px;white-space:nowrap}.logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff9b52,#ff4d78 55%,#8265ff);box-shadow:0 5px 22px #ff587744}
+.model{margin-left:12px;display:flex;align-items:center;gap:8px;flex:1;min-width:0}.model select{min-width:0;max-width:210px;background:#182335;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:11px}.pill{border:1px solid #28435d;background:#12243a;color:#a9d6ff;border-radius:99px;padding:7px 11px;font-size:13px;white-space:nowrap}.top-actions{display:flex;gap:8px}.iconbtn{padding:9px 11px}.main{flex:1;display:flex;flex-direction:column;max-width:850px;width:100%;margin:25px auto 0}.welcome{text-align:center;margin:auto 0 26px;padding:25px 10px}.welcome .spark{font-size:36px}.welcome h1{font-size:clamp(27px,5vw,42px);margin:8px 0;background:linear-gradient(90deg,#fff,#8fc8ff,#72e4dd);color:transparent;background-clip:text}.welcome p{color:var(--muted);margin:0}.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}.suggestions button{font-size:13px;background:#111b29;color:#c7d6ea}
+.messages{display:flex;flex-direction:column;gap:17px;padding:5px 2px 20px}.msg{display:flex;gap:11px;max-width:90%;align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;background:#1e3551;color:#a9d6ff;font-weight:800}.user .avatar{background:#3b2a54;color:#e4c4ff}.bubble{padding:12px 15px;border:1px solid var(--line);background:#111a28;border-radius:5px 16px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#1c2940;border-radius:16px 5px 16px 16px}.bubble small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.attachments{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.attach{font-size:12px;color:#b9c9dd;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:7px}.attach img{display:block;max-width:160px;max-height:110px;object-fit:cover;border-radius:6px;margin-bottom:5px}
+.composer-wrap{position:sticky;bottom:0;padding:12px 0 5px;background:linear-gradient(transparent,var(--bg) 20%)}.composer{border:1px solid #30415b;background:#111a28;border-radius:19px;padding:10px;box-shadow:0 15px 45px #0007}.previews{display:flex;gap:8px;flex-wrap:wrap;padding:2px 4px 9px}.preview{position:relative;border:1px solid var(--line);border-radius:10px;padding:6px 26px 6px 8px;font-size:12px;color:#c7d6ea;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview img{width:48px;height:42px;object-fit:cover;vertical-align:middle;margin-right:6px;border-radius:5px}.preview .x{position:absolute;right:3px;top:2px;border:0;background:transparent;padding:2px 5px;color:var(--red)}
+.compose-row{display:flex;align-items:flex-end;gap:9px}.compose-row textarea{flex:1;resize:none;min-height:44px;max-height:160px;border:0;outline:0;background:transparent;color:var(--text);padding:10px 4px}.plus{font-size:22px;width:43px;height:43px;padding:0;border-radius:13px}.send{height:43px;background:linear-gradient(135deg,#3989ed,#5574ee);border:0;font-weight:700;padding:0 19px}.hint{display:flex;justify-content:space-between;color:#718198;font-size:11px;padding:8px 5px 0}.menu{position:absolute;bottom:88px;left:0;background:#182335;border:1px solid var(--line);padding:7px;border-radius:13px;box-shadow:0 12px 35px #0009;display:none;z-index:4;min-width:180px}.menu.open{display:grid;gap:5px}.menu button{text-align:left;border:0;background:transparent}.menu button:hover{background:#263b57}.composer-wrap{position:relative}
+.tokenbar{display:flex;gap:8px;align-items:center}.token{font-weight:700;color:#8ee6d8}.subtle{color:var(--muted);font-size:12px}.danger{color:#ff9baa}.modal-back{position:fixed;inset:0;background:#02050bc9;display:none;place-items:center;padding:18px;z-index:20}.modal-back.show{display:grid}.modal{width:min(560px,100%);background:#111a28;border:1px solid #34445c;border-radius:20px;padding:20px;box-shadow:0 25px 80px #000b}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#aebed2}.field input,.field select{width:100%;background:#0a111d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.primary{background:#347fe0;border-color:#347fe0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-card{background:#0c1420;border:1px solid var(--line);padding:13px;border-radius:13px}.admin-card h3{font-size:14px;margin:0 0 9px}.admin-card input{margin-bottom:8px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1c2b40;border:1px solid #3b587b;padding:11px 16px;border-radius:12px;z-index:30;transition:.2s;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{color:var(--muted);text-align:center;font-size:13px;padding:20px}.foot{text-align:center;color:#63738a;font-size:11px;padding:9px}
+@media(max-width:680px){.app{padding:10px}.top{padding:10px;gap:8px;flex-wrap:wrap}.brand{font-size:16px}.model{margin:0;order:3;flex-basis:100%}.model select{max-width:none;flex:1}.top-actions{margin-left:auto}.pill{font-size:11px;padding:6px 8px}.main{margin-top:12px}.msg{max-width:96%}.admin-grid{grid-template-columns:1fr}.hint span:last-child{display:none}.send{padding:0 14px}}
+</style></head>
+<body><div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">ϟ</div><span>BlazeHub</span></div>
+ <div class="model"><select id="modelSelect" aria-label="เลือกรุ่น AI"></select><span class="pill" id="modelState">พร้อมใช้งาน</span></div>
+ <div class="tokenbar"><span class="pill">Token <b class="token" id="tokenCount">20</b></span></div>
+ <div class="top-actions"><button class="iconbtn" id="resetBtn" title="ล้างแชท">↻</button><button class="iconbtn" id="adminBtn">Admin</button></div>
+</header>
+<main class="main">
+ <section class="welcome" id="welcome"><div class="spark">✦</div><h1>What can I help with?</h1><p>เริ่มบทสนทนาใหม่กับ BlazeHub AI</p><div class="suggestions"><button data-prompt="ช่วยอธิบายเรื่อง AI แบบเข้าใจง่าย">อธิบายเรื่อง AI</button><button data-prompt="ช่วยคิดไอเดียโปรเจกต์ใหม่ให้หน่อย">คิดไอเดียโปรเจกต์</button><button data-prompt="ช่วยเขียนโค้ด HTML หน้าเว็บสวย ๆ">เขียนโค้ด</button></div></section>
+ <section class="messages" id="messages" aria-live="polite"></section>
+ <div class="composer-wrap">
+  <div class="menu" id="attachMenu"><button id="fileBtn">▤ เลือกไฟล์เอกสาร</button><button id="imageBtn">▧ เลือกรูปภาพ</button></div>
+  <div class="composer"><div class="previews" id="previews"></div><div class="compose-row"><button class="plus" id="plusBtn" aria-label="แนบไฟล์">＋</button><textarea id="prompt" rows="1" placeholder="ส่งข้อความถึง BlazeHub..."></textarea><button class="send" id="sendBtn">ส่ง ↑</button></div></div>
+  <div class="hint"><span>BlazeHub อาจแสดงคำตอบจำลอง หากยังไม่ได้เชื่อมต่อ API</span><span id="resetInfo">โควตารีเซ็ตใน 24 ชม.</span></div>
+  <input hidden type="file" id="fileInput" accept=".txt,.md,.json,.csv,.pdf,.html,.xml,.log,.yaml,.yml">
+  <input hidden type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+ </div>
+ <div class="foot">BlazeHub • Local demo · ข้อมูลเก็บไว้ในเบราว์เซอร์นี้</div>
+</main></div>
+<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), KEY='blazehub_v1';
+const DEFAULT={messages:[],model:'5.5',unlocked:['5.0','5.1','5.2','5.3','5.4','5.5'],tokens:20,infinity:false,lastReset:Date.now(),userId:'local-user',grants:{}};
+let state=load(), pending=[], adminMode=false;
+function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...DEFAULT}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const versions=Array.from({length:11},(_,i)=>(5+i/10).toFixed(1));
+function refresh(){
+ $('tokenCount').textContent=state.infinity?'Infinity':state.tokens;
+ $('modelSelect').innerHTML=versions.map(v=>`<option value="${v}" ${state.model===v?'selected':''}>BlazeHub ${v}${Number(v)>=5.6&&!state.unlocked.includes(v)?' 🔒':''}</option>`).join('');
+ $('modelState').textContent=state.unlocked.includes(state.model)?'พร้อมใช้งาน':'ล็อกอยู่';
+ $('resetInfo').textContent='รีเซ็ตโควตา: '+timeLeft();
+ $('welcome').style.display=state.messages.length?'none':'block';
+ $('messages').innerHTML=state.messages.map(m=>`<div class="msg ${m.role==='user'?'user':''}"><div class="avatar">${m.role==='user'?'คุณ':'B'}</div><div class="bubble"><small>${m.role==='user'?'คุณ':'BlazeHub '+esc(m.model||state.model)}</small>${esc(m.text)}${m.files?.length?`<div class="attachments">${m.files.map(f=>`<span class="attach">${f.type==='image'?'▧':'▤'} ${esc(f.name)}</span>`).join('')}</div>`:''}</div></div>`).join('');
+ $('messages').scrollTop=$('messages').scrollHeight;
+}
+function timeLeft(){let ms=86400000-(Date.now()-state.lastReset);if(ms<=0){state.tokens=20;state.infinity=false;state.lastReset=Date.now();save();return '24:00:00'}let h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+function checkReset(){if(Date.now()-state.lastReset>=86400000){state.tokens=20;state.infinity=false;state.lastReset=Date.now();save();toast('เติมโควตา Token รอบใหม่แล้ว')}}
+function modal(content){$('modal').innerHTML=content;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+function unlock(v){if(state.unlocked.includes(v)){state.model=v;save();refresh();return}if((state.infinity?Infinity:state.tokens)<200){toast('Token ไม่เพียงพอ ต้องใช้ 200 Token');state.model='5.5';refresh();return}
+modal(`<h2>ปลดล็อค BlazeHub ${v}</h2><p>ยืนยันการใช้ 200 Token เพื่อปลดล็อครุ่นนี้หรือไม่?</p><div class="pill">ค่าใช้จ่าย <b class="token">200 Token</b></div><div class="modal-actions"><button id="cancel">ยกเลิก</button><button class="primary" id="confirmUnlock">ยืนยันปลดล็อค</button></div>`);
+$('cancel').onclick=()=>{state.model='5.5';save();refresh();closeModal()};
+$('confirmUnlock').onclick=()=>{if(!state.infinity){if(state.tokens<200){toast('Token ไม่เพียงพอ');closeModal();return}state.tokens-=200}state.unlocked.push(v);state.model=v;save();refresh();closeModal();toast('ปลดล็อครุ่น BlazeHub '+v+' แล้ว')};
+}
+$('modelSelect').onchange=e=>{let v=e.target.value;if(!state.unlocked.includes(v))unlock(v);else{state.model=v;save();refresh()}};
+$('resetBtn').onclick=()=>{if(!confirm('ล้างประวัติแชทและไฟล์แนบทั้งหมดใช่ไหม? ยอด Token จะคงเดิม'))return;state.messages=[];pending=[];$('prompt').value='';save();renderPending();refresh();toast('รีเซ็ตแชทแล้ว โดยคง Token เดิม')};
+$('plusBtn').onclick=()=>$('attachMenu').classList.toggle('open');
+$('fileBtn').onclick=()=>{$('attachMenu').classList.remove('open');$('fileInput').click()};
+$('imageBtn').onclick=()=>{$('attachMenu').classList.remove('open');$('imageInput').click()};
+async function addFiles(files,isImage){for(const f of files){if(pending.length>=5){toast('แนบได้สูงสุด 5 ไฟล์ต่อครั้ง');break}let item={name:f.name,type:isImage?'image':'file',mime:f.type,size:f.size,content:''};if(isImage){item.data=await readData(f)}else if(/\.(txt|md|json|csv|html|xml|log|ya?ml)$/i.test(f.name)){item.content=await f.text()}else if(/\.pdf$/i.test(f.name)){item.content='[PDF: เตรียมส่งไฟล์/Base64 ไปยัง PDF parser หรือ backend เพื่อดึงข้อความ]';item.data=await readData(f)}else{item.content='[ไฟล์ชนิดนี้ต้องใช้ตัวอ่านเฉพาะบน backend]'}pending.push(item)}renderPending()}
+function readData(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+$('fileInput').onchange=e=>addFiles([...e.target.files],false);$('imageInput').onchange=e=>addFiles([...e.target.files],true);
+function renderPending(){$('previews').innerHTML=pending.map((f,i)=>`<div class="preview">${f.type==='image'?`<img src="${f.data}">`:''}${esc(f.name)}<button class="x" data-remove="${i}">×</button></div>`).join('');$('previews').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.remove,1);renderPending()})}
+$('sendBtn').onclick=send;$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('prompt').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,160)+'px'};
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;send()});
+function localAnswer(text,files){
+ let context=files.map(f=>f.content).filter(Boolean).join('\n').slice(0,5000);
+ if(files.length){let imgs=files.filter(f=>f.type==='image').length;return `ได้รับไฟล์แนบ ${files.length} รายการแล้ว${imgs?` (รูปภาพ ${imgs} รายการ)`:''}.\n\n${context?`ข้อความที่อ่านได้จากไฟล์:\n${context.slice(0,1400)}\n\n`:''}นี่คือโหมดสาธิตในเครื่อง: ระบบอ่านไฟล์ข้อความพื้นฐานได้แล้ว ส่วน PDF/รูปภาพต้องส่ง payload ไปยัง API ที่รองรับ OCR หรือ Vision เพื่อวิเคราะห์เนื้อหาจริง\n\nคำถามของคุณ: ${text||'ช่วยวิเคราะห์ไฟล์ที่แนบมา'}`}
+ const t=text.toLowerCase();
+ if(/สวัสดี|หวัดดี|hello|hi/.test(t))return 'สวัสดี! ยินดีต้อนรับสู่ BlazeHub ✦ วันนี้อยากให้ช่วยเรื่องอะไร?';
+ if(/เวลา|วันที่/.test(t))return 'ตอนนี้ระบบสาธิตทำงานในเบราว์เซอร์ของคุณ สามารถเชื่อม API เพื่อให้ตอบข้อมูลปัจจุบันได้';
+ if(/โค้ด|code|html|javascript|เว็บ/.test(t))return 'ได้เลย! บอกเป้าหมายและฟีเจอร์ที่ต้องการได้เลยครับ\n\nหมายเหตุ: นี่เป็นคำตอบจำลองสำหรับทดสอบ UI หากต้องการคำตอบจากโมเดลจริง ให้เชื่อม API ในฟังก์ชัน callAI()';
+ return `รับข้อความแล้ว: “${text}”\n\nBlazeHub ${state.model} กำลังทำงานในโหมดจำลอง (Local Demo) หากต้องการให้ AI วิเคราะห์และตอบอย่างอิสระ ให้ใส่ API endpoint ของคุณในฟังก์ชัน callAI() ภายในไฟล์นี้`;
+}
+async function callAI(text,files){ // จุดเชื่อมต่อ API จริง: POST /api/chat {model,text,files:[{name,mime,content,data}]}
+ // ตัวอย่าง: return await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:state.model,text,files})}).then(r=>r.json()).then(x=>x.reply);
+ await new Promise(r=>setTimeout(r,450));return localAnswer(text,files)
+}
+async function send(){checkReset();let text=$('prompt').value.trim();if(!text&&!pending.length)return;if(!state.infinity&&state.tokens<1){toast('Token หมดแล้ว กรุณารอรอบรีเซ็ต');return}
+ if(!state.infinity)state.tokens--;let files=pending.map(({name,type,mime,size,content,data})=>({name,type,mime,size,content,data}));
+ state.messages.push({role:'user',text,files,model:state.model});$('prompt').value='';$('prompt').style.height='auto';pending=[];renderPending();save();refresh();
+ try{let reply=await callAI(text,files);state.messages.push({role:'assistant',text:typeof reply==='string'?reply:(reply.reply||JSON.stringify(reply)),model:state.model});save();refresh()}catch(e){state.messages.push({role:'assistant',text:'เชื่อมต่อ AI ไม่สำเร็จ: '+e.message,model:state.model});save();refresh()}
+}
+$('adminBtn').onclick=()=>modal(`<h2>เข้าสู่ระบบ Admin</h2><p>กรอกรหัสผ่านเพื่อเปิดแผงควบคุม</p><div class="field"><label>รหัสผ่าน</label><input id="adminPass" type="password" autocomplete="off" placeholder="รหัสผ่าน Admin"></div><div class="modal-actions"><button id="cancel">ยกเลิก</button><button class="primary" id="login">เข้าสู่ระบบ</button></div>`);
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+$('modal').addEventListener('click',e=>{if(e.target.id==='cancel')closeModal();if(e.target.id==='login'){if($('adminPass').value==='90'){adminMode=true;adminPanel()}else toast('รหัสผ่านไม่ถูกต้อง')}});
+function adminPanel(){modal(`<h2>⚙ Admin Control</h2><p>จัดการ Token ในระบบสาธิตนี้ (ข้อมูลอยู่ในเบราว์เซอร์)</p><div class="admin-grid">
+<div class="admin-card"><h3>เพิ่ม Token ให้ผู้ใช้</h3><input id="targetUser" placeholder="ชื่อหรือ ID ผู้ใช้"><input id="targetAmount" type="number" min="1" placeholder="จำนวน Token"><button class="primary" id="grantOther">เพิ่ม Token</button><div class="subtle" id="grantStatus"></div></div>
+<div class="admin-card"><h3>Token บัญชี Admin</h3><div class="subtle">ยอดปัจจุบัน: <b class="token">${state.infinity?'Infinity':state.tokens}</b></div><button id="makeInfinity">ทำให้ Token ตัวเองเป็น Infinity</button></div>
+<div class="admin-card"><h3>เพิ่ม Token ให้ตัวเอง</h3><input id="selfAmount" type="number" min="1" placeholder="จำนวน Token"><button class="primary" id="grantSelf">เพิ่ม Token ให้ตัวเอง</button></div>
+<div class="admin-card"><h3>สถานะระบบ</h3><div class="subtle">ผู้ใช้ปัจจุบัน: ${esc(state.userId)}<br>รุ่นที่ปลดล็อค: ${state.unlocked.join(', ')}</div></div>
+</div><div class="modal-actions"><button id="logout">ปิดแผงควบคุม</button></div>`);
+$('grantOther').onclick=()=>{let id=$('targetUser').value.trim(),n=Number($('targetAmount').value);if(!id||!Number.isInteger(n)||n<=0){toast('กรอก ID และจำนวน Token ให้ถูกต้อง');return}state.grants[id]=(state.grants[id]||0)+n;save();$('grantStatus').textContent=`เพิ่มให้ ${id} แล้ว รวม ${state.grants[id]} Token (จำลองในเครื่องนี้)`;toast('เพิ่ม Token สำเร็จ')};
+$('grantSelf').onclick=()=>{let n=Number($('selfAmount').value);if(!Number.isInteger(n)||n<=0){toast('ระบุจำนวน Token ให้ถูกต้อง');return}if(!state.infinity)state.tokens+=n;save();adminPanel();refresh();toast('เพิ่ม Token ให้ตัวเองแล้ว')};
+$('makeInfinity').onclick=()=>{state.infinity=true;save();adminPanel();refresh();toast('เปิดใช้งาน Infinity แล้ว')};
+$('logout').onclick=()=>{adminMode=false;closeModal()};
+}
+setInterval(()=>{checkReset();$('resetInfo').textContent='รีเซ็ตโควตา: '+timeLeft();$('tokenCount').textContent=state.infinity?'Infinity':state.tokens},1000);
+refresh();renderPending();
+})();
+</script></body></html>
